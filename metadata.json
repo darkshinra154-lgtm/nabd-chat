@@ -1,0 +1,6 @@
+{
+  "name": "Nabdh",
+  "description": "Arabic-first WhatsApp-inspired messaging ecosystem with real-time chats, groups, communities, channels, statuses, calls, events, polls, scheduled messages, offline sync, and Nabdh AI assistant with group @AI mentions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">نبض</string>
+    <string name="cd_app_logo">شعار نبض</string>
+    <string name="cd_ai_avatar">مساعد نبض الذكي</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_search">بحث</string>
+    <string name="cd_send">إرسال الرسالة</string>
+    <string name="cd_voice">تسجيل رسالة صوتية</string>
+    <string name="cd_attach">إرفاق وسائط</string>
+    <string name="cd_menu">المزيد</string>
+</resources>

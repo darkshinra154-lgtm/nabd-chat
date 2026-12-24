@@ -1,0 +1,19 @@
+{
+  "name": "nabdh-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference standalone Node.js backend for Nabdh (REST + WebSocket + PostgreSQL schema + swappable AI/SMS providers)",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "ws": "^8.18.2",
+    "pg": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

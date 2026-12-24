@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نبض | مكالمة ضيف</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b141a; color: #f8fafc; display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+    .card { background: #182229; border-radius: 24px; padding: 32px; max-width: 460px; width: 100%; text-align: center; }
+    h1 { color: #34d399; margin-top: 0; }
+    p { color: #cbd5e1; line-height: 1.6; }
+    .note { background: #0f3d33; color: #a7f3d0; border-radius: 14px; padding: 12px; font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>مكالمة نبض عبر رابط</h1>
+    <p id="call-room">جارٍ قراءة رمز المكالمة...</p>
+    <div class="note">ملاحظة: بث الصوت والفيديو عبر المتصفح يتطلب ربط خادم وسائط WebRTC / LiveKit في بيئة الإنتاج.</div>
+  </main>
+  <script>
+    const code = new URLSearchParams(location.search).get('code');
+    const safe = code ? code.replace(/[^a-zA-Z0-9_-]/g, '') : 'غير محدد';
+    document.getElementById('call-room').textContent = 'رمز الغرفة: ' + safe;
+  </script>
+</body>
+</html>

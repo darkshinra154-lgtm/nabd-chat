@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: Nabdh Messaging Ecosystem API
+  version: 1.0.0
+  description: REST contract for the standalone Nabdh backend server and Owner Admin Android app.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Check server health and provider configuration status
+      responses:
+        '200':
+          description: Service status JSON
+  /v1/auth/otp/request:
+    post:
+      summary: Request SMS OTP via configured provider (requires production SMS credentials)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Delivery result
+  /v1/ai/group-trigger:
+    post:
+      summary: Evaluate and execute idempotent @AI mention trigger in a group
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Trigger evaluation and optional AI reply
+  /v1/owner/metrics:
+    get:
+      summary: Aggregate operational metrics for owner-android app
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Metrics summary
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

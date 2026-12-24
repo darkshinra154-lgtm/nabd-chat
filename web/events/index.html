@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نبض | صفحة الفعالية</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f2f5f4; color: #0f172a; display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+    .card { background: #fff; border-radius: 24px; padding: 32px; max-width: 480px; width: 100%; box-shadow: 0 12px 32px rgba(3,102,84,.08); }
+    h1 { color: #036654; margin-top: 0; }
+    p { color: #475569; line-height: 1.6; }
+    .rsvp { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .rsvp button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-weight: 600; cursor: pointer; }
+    .rsvp button.primary { background: #036654; color: #fff; border-color: #036654; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>فعالية مجتمع نبض</h1>
+    <p id="event-id">يمكنك تأكيد الحضور مباشرة من تطبيق نبض لنظام Android.</p>
+    <div class="rsvp">
+      <button class="primary" onclick="location.href='nabdh://events'">فتح الفعالية في التطبيق</button>
+    </div>
+  </main>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    if (id) {
+      document.getElementById('event-id').textContent = 'معرّف الفعالية: ' + id.replace(/[^a-zA-Z0-9_-]/g, '');
+    }
+  </script>
+</body>
+</html>

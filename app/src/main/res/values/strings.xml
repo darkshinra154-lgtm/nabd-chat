@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Nabdh</string>
+    <string name="cd_app_logo">Nabdh logo</string>
+    <string name="cd_ai_avatar">Nabdh AI assistant</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_send">Send message</string>
+    <string name="cd_voice">Record voice note</string>
+    <string name="cd_attach">Attach media</string>
+    <string name="cd_menu">More options</string>
+</resources>

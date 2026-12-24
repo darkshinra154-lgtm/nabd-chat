@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نبض | دعوة للانضمام</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f2f5f4; color: #0f172a; display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+    .card { background: #fff; border-radius: 24px; padding: 32px; max-width: 440px; width: 100%; box-shadow: 0 12px 32px rgba(3,102,84,.08); text-align: center; }
+    .badge { display: inline-block; background: #d6f5ec; color: #036654; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    h1 { margin: 16px 0 8px; color: #036654; }
+    p { color: #475569; line-height: 1.6; }
+    a.btn { display: inline-block; margin-top: 20px; background: #036654; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">نبض • Nabdh</span>
+    <h1>دعوة للانضمام إلى مجتمع أو مجموعة</h1>
+    <p id="invite-info">استخدم رابط الدعوة لفتح المحادثة مباشرة داخل تطبيق نبض لنظام Android.</p>
+    <a class="btn" id="open-app" href="nabdh://invite">فتح في تطبيق نبض</a>
+  </main>
+  <script>
+    const code = new URLSearchParams(location.search).get('code');
+    if (code) {
+      const safe = code.replace(/[^a-zA-Z0-9_-]/g, '');
+      document.getElementById('invite-info').textContent = 'رمز الدعوة: ' + safe;
+      document.getElementById('open-app').href = 'nabdh://invite/' + encodeURIComponent(safe);
+    }
+  </script>
+</body>
+</html>
